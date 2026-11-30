@@ -1,0 +1,74 @@
+Code Explanation
+
+1. process_creation.c
+This file demonstrates how a new process is created using fork().
+The program calls fork(), which creates a child process.
+
+- If fork() returns 0, the code is running in the child process. It prints the child process ID using getpid().
+- If fork() returns a value greater than 0, the code is running in the parent process. It prints the parent process ID.
+- If fork() returns a negative value, the process creation failed and the program prints an error message.
+
+The output contains two process IDs: one for the parent and one for the child. These numbers can change every time the program runs.
+
+2. file1.c
+This file contains the definition of the hello() function. The function prints a message to the screen.
+In the final version shown in the lab work, the message is:
+
+Maryamyasser
+
+This file does not contain the main() function. It provides a function that can be used by another C file.
+
+3. file2.c
+This file contains the main() function. It declares the hello() function, calls it, and then returns 0 to finish the program.
+The actual function definition is in file1.c, so both files must be compiled and linked together.
+
+Command used:
+gcc file1.c file2.c -o output_program
+
+When output_program runs, it calls hello() and displays the message written in file1.c.
+
+4. simple_program.c
+This is a basic C program. It includes stdio.h, starts execution from main(), and uses printf() to display:
+
+This is a simple program.
+
+It then returns 0, which means the program finished successfully.
+
+The program is compiled using:
+gcc simple_program.c -o simple_program
+
+5. Makefile
+The Makefile contains build rules for the three executable programs. It tells make which source files are needed and which GCC command should be used.
+
+The rules are:
+
+process_creation: process_creation.c
+    gcc process_creation.c -o process_creation
+
+simple_program: simple_program.c
+    gcc simple_program.c -o simple_program
+
+output_program: file1.c file2.c
+    gcc file1.c file2.c -o output_program
+
+The command:
+make process_creation output_program simple_program
+
+runs the required build rules. If a target is already up to date, make reports that it is up to date instead of compiling it again.
+
+6. Linker
+The linker combines the compiled parts of a program and resolves references between them.
+In this lab, file2.c calls hello(), while the function is defined in file1.c. The linker connects them when both files are compiled with:
+
+gcc file1.c file2.c -o output_program
+
+7. Loader and ldd
+The loader prepares an executable program to run in memory and loads the shared libraries it needs.
+The command:
+
+ldd simple_program
+
+lists the dynamic shared-library dependencies of simple_program. In the lab output, Linux displays libraries such as libc.so.6 and the dynamic loader. The exact paths and memory addresses may differ from one computer to another.
+
+Summary
+The lab demonstrates process creation with fork(), basic process control commands, compiling and linking multiple C files, using a Makefile to organize compilation, and checking shared-library dependencies with ldd.
